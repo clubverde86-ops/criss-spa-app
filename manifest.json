@@ -1,0 +1,17 @@
+{
+  "name": "Criss Spa",
+  "short_name": "Criss Spa",
+  "description": "Tratamientos faciales y corporales premium a domicilio",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f4faf8",
+  "theme_color": "#087780",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "logo_criss_spa.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
