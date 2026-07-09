@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Criss Spa Premium</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Montserrat:wght@400;600&display=swap');
+*{box-sizing:border-box}
+body{margin:0;background:#f4faf8;font-family:Montserrat;color:#25494d}
+.app{max-width:480px;margin:auto;background:white;min-height:100vh;padding-bottom:80px}
+header{text-align:center;padding:25px}
+.logo{width:300px;max-width:95%}
+.hero{margin:15px;padding:30px;border-radius:30px;background:linear-gradient(135deg,#087780,#7fc4b8);color:white}
+.hero h1,h2{font-family:"Cormorant Garamond"}
+.hero h1{font-size:42px;margin:0}
+.btn{background:white;color:#087780;padding:16px;border-radius:30px;text-align:center;font-weight:bold;margin-top:20px;cursor:pointer}
+section{padding:20px}
+h2{color:#087780;font-size:38px}
+.card{background:white;border-radius:25px;overflow:hidden;margin-bottom:20px;box-shadow:0 10px 30px #16454b20}
+.card img{width:100%;height:180px;object-fit:cover}
+.content{padding:18px}
+input,select,textarea,button{width:100%;padding:15px;margin:7px 0;border-radius:15px;border:1px solid #cfe2df}
+button{background:#087780;color:white;border:0;font-weight:bold}
+.location{background:#e2f2ef;color:#087780}
+nav{position:fixed;bottom:0;max-width:480px;width:100%;padding:15px;background:white;text-align:center;border-radius:25px 25px 0 0}
+</style>
+</head>
+<body>
+<div class="app">
+<header><img class="logo" src="logo_criss_spa.png"></header>
+
+<div class="hero">
+<h1>Bienestar premium hasta tu hogar</h1>
+<p>Tratamientos personalizados después de una valoración profesional.</p>
+<div class="btn" onclick="document.getElementById('form').scrollIntoView()">Agendar valoración</div>
+</div>
+
+<section>
+<h2>Tratamientos Faciales</h2>
+<div class="card"><img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881"><div class="content"><h3>Antiarrugas y rejuvenecimiento</h3><p>Líneas de expresión, hidratación y luminosidad.</p></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1556228578-8c89e6adf883"><div class="content"><h3>Tratamiento para acné</h3><p>Limpieza profunda y protocolo personalizado.</p></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9"><div class="content"><h3>Hidratación facial premium</h3><p>Cuidado facial adaptado a tu piel.</p></div></div>
+
+<h2>Tratamientos Corporales</h2>
+<div class="card"><img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874"><div class="content"><h3>Celulitis y firmeza corporal</h3><p>Tratamiento estético personalizado.</p></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15"><div class="content"><h3>Reducción de medidas</h3><p>Protocolos según objetivos corporales.</p></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2"><div class="content"><h3>Drenaje linfático</h3><p>Bienestar y relajación corporal.</p></div></div>
+
+<h2 id="form">Valoración personalizada</h2>
+<div class="card"><div class="content">
+<input id="nombre" placeholder="Nombre completo">
+<input id="telefono" placeholder="WhatsApp">
+<select id="piel"><option>Tipo de piel</option><option>Seca</option><option>Grasa</option><option>Mixta</option><option>Sensible</option></select>
+<select id="objetivo"><option>Objetivo</option><option>Arrugas</option><option>Acné</option><option>Manchas</option><option>Celulitis</option><option>Reducción de medidas</option></select>
+<textarea id="obs" placeholder="Observaciones"></textarea>
+<button class="location" onclick="gps()">📍 Seleccionar ubicación</button>
+<input id="ubicacion" readonly placeholder="Ubicación GPS">
+<button onclick="wa()">Enviar valoración por WhatsApp</button>
+</div></div>
+</section>
+<nav>🏠 Inicio | ✨ Servicios | 📅 Agenda | 💎 Paquetes</nav>
+</div>
+<script>
+let gpslink="";
+function gps(){navigator.geolocation.getCurrentPosition(p=>{gpslink="https://maps.google.com/?q="+p.coords.latitude+","+p.coords.longitude;document.getElementById('ubicacion').value=gpslink})}
+function wa(){let m=`Hola Criss Spa 🌿%0ASolicito valoración personalizada.%0ANombre: ${nombre.value}%0ATeléfono: ${telefono.value}%0APiel: ${piel.value}%0AObjetivo: ${objetivo.value}%0AObservaciones: ${obs.value}%0AUbicación: ${gpslink}`;window.open("https://wa.me/593962301172?text="+m)}
+</script>
+</body>
+</html>
