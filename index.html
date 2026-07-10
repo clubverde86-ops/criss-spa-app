@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#087780">
+<link rel="apple-touch-icon" href="logo_criss_spa.png">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Criss Spa Premium</title>
@@ -65,6 +68,13 @@ nav{position:fixed;bottom:0;max-width:480px;width:100%;padding:15px;background:w
 let gpslink="";
 function gps(){navigator.geolocation.getCurrentPosition(p=>{gpslink="https://maps.google.com/?q="+p.coords.latitude+","+p.coords.longitude;document.getElementById('ubicacion').value=gpslink})}
 function wa(){let m=`Hola Criss Spa 🌿%0ASolicito valoración personalizada.%0ANombre: ${nombre.value}%0ATeléfono: ${telefono.value}%0APiel: ${piel.value}%0AObjetivo: ${objetivo.value}%0AObservaciones: ${obs.value}%0AUbicación: ${gpslink}`;window.open("https://wa.me/593962301172?text="+m)}
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./service-worker.js')
+  .then(() => console.log('Criss Spa PWA activa'))
+  .catch(error => console.log(error));
+}
 </script>
 </body>
 </html>
